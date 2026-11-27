@@ -2,6 +2,7 @@ import { useCallback, useEffect, useRef, useState } from 'react'
 import { olaMaps } from './lib/olaMaps'
 import { BottomNav, type TabId } from './components/BottomNav'
 import { VenuePanel, type RouteInfo } from './components/VenuePanel'
+import { BookingPage } from './components/BookingPage'
 import { fetchNearbyVenues, type Venue } from './api/venues'
 import { fetchRoute } from './api/directions'
 import { MAP_STYLE, ROUTE_CASING_COLOR } from './lib/theme'
@@ -307,8 +308,14 @@ function App() {
           }}
         />
 
+        {/* Bookings tab with a venue chosen ("Book now"): the booking page.
+            `key` starts a fresh page (no leftover selection) for each venue. */}
+        {tab === 'bookings' && bookingVenue && (
+          <BookingPage key={bookingVenue.id} venue={bookingVenue} onBack={() => setTab('venues')} />
+        )}
+
         {/* Other tabs cover the map with a placeholder until we build them. */}
-        {tab !== 'venues' && (
+        {tab !== 'venues' && !(tab === 'bookings' && bookingVenue) && (
           <div
             style={{
               position: 'absolute',
@@ -319,9 +326,7 @@ function App() {
               color: 'var(--rally-green)',
             }}
           >
-            {tab === 'bookings' && bookingVenue
-              ? `Booking ${bookingVenue.name} — coming soon`
-              : `${tab} — coming soon`}
+            {tab === 'bookings' ? 'No bookings yet — tap a venue on the map and slide to book' : `${tab} — coming soon`}
           </div>
         )}
       </main>
