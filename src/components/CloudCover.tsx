@@ -51,8 +51,10 @@ export function CloudCover({ open }: { open: boolean }) {
       for (const puff of puffs) {
         const local = Math.max(0, Math.min(1, (progress - puff.delay) / (1 - puff.delay)))
         const movement = ease(local) * puff.speed
+        const driftX = Math.sin(now * 0.00035 + puff.seed) * 12
+        const driftY = Math.cos(now * 0.00028 + puff.seed) * 7
         context.globalAlpha = puff.alpha * (1 - Math.pow(local, 2.2))
-        context.save(); context.translate(puff.x + puff.direction * movement * width * .85, puff.y); context.rotate(puff.rotation)
+        context.save(); context.translate(puff.x + driftX + puff.direction * movement * width * .85, puff.y + driftY); context.rotate(puff.rotation)
         context.drawImage(puff.sprite, -puff.size / 2, -puff.size / 2, puff.size, puff.size); context.restore()
       }
       context.globalAlpha = 1
