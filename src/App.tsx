@@ -47,16 +47,10 @@ function App() {
   const [mapReady, setMapReady] = useState(false)
   const [showBottomNav, setShowBottomNav] = useState(false)
   const [expandBottomNav, setExpandBottomNav] = useState(false)
-  const [hideLoadingScene, setHideLoadingScene] = useState(false)
 
   useEffect(() => {
     if (!mapReady) return
-    const revealTimer = setTimeout(() => {
-      setShowBottomNav(true)
-      setTimeout(() => setExpandBottomNav(true), 700)
-      setTimeout(() => setHideLoadingScene(true), 900)
-    }, 3000)
-    return () => clearTimeout(revealTimer)
+    return undefined
   }, [mapReady])
 
   // The venue shown in the side panel, and whether the panel is open. Kept separate so that on
@@ -250,7 +244,13 @@ function App() {
 
           // Load venues while the map is getting ready, but only drop the pins once the map is shown.
           mapShown.then(() => {
-            if (!cancelled) avatar?.setPaused(false)
+            if (!cancelled) {
+              setTimeout(() => {
+                const canvas = avatar?.element.firstElementChild
+                canvas?.classList.add('boy-fall')
+                avatar?.setPaused(false)
+              }, 3200)
+            }
           })
 
           Promise.all([fetchNearbyVenues(center), mapShown])
@@ -264,7 +264,7 @@ function App() {
                 // The CSS fall animation (index.css) starts after this delay: wait for the 300ms
                 // map fade-in, then one ball every 60ms.
                 // Wait for the full cloud reveal to finish before the venue balls enter.
-                const ball = flamingTennisBall(`${4200 + index * 60}ms`)
+                const ball = flamingTennisBall(`${3200 + index * 60}ms`)
 
                 // Tapping a ball opens the details panel on the right and shows the route there
                 // (only from the user's real location — a route from the fallback spot is meaningless).
@@ -279,6 +279,11 @@ function App() {
                   .setLngLat(venue.position)
                   .addTo(map)
               })
+              const navDelay = 3200 + nearestFirst.length * 60 + 900
+              setTimeout(() => {
+                setShowBottomNav(true)
+                setTimeout(() => setExpandBottomNav(true), 700)
+              }, navDelay)
             })
             .catch((error) => console.error('Could not load venues:', error))
         })
@@ -327,7 +332,7 @@ function App() {
             transition: 'opacity 300ms ease',
           }}
         />
-        <LoadingScene visible={!hideLoadingScene} exiting={mapReady} />
+        <LoadingScene visible={!showBottomNav} exiting={mapReady} />
         <CloudCover open={mapReady} />
 
         {/* Other tabs cover the map with a placeholder until we build them. */}

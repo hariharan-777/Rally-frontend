@@ -324,6 +324,9 @@ code {
   animation: venue-ball-fall 900ms var(--drop-delay, 0ms) both;
 }
 
+.boy-fall { animation: boy-fall 900ms cubic-bezier(.2,.8,.2,1) both; }
+@keyframes boy-fall { from { translate: 0 -280px; opacity: 0; } 70% { translate: 0 8px; opacity: 1; } to { translate: 0 0; opacity: 1; } }
+
 .venue-ball__fall > svg {
   position: relative; /* above the flame */
   display: block;
