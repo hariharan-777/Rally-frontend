@@ -159,10 +159,12 @@ code {
 }
 
 .loading-scene { position: absolute; inset: 0; z-index: 70; display: grid; place-items: center; overflow: hidden; background: transparent; transition: opacity 400ms ease; }
-.loading-scene::before { content: ''; position: absolute; inset: 0; opacity: .85; background-image: radial-gradient(circle at 17% 24%, rgba(255,255,255,.95) 0 1px, transparent 1.8px), radial-gradient(circle at 72% 18%, rgba(190,224,255,.9) 0 1.4px, transparent 2.2px), radial-gradient(circle at 42% 77%, rgba(255,255,255,.72) 0 .7px, transparent 1.6px), radial-gradient(circle at 88% 68%, rgba(155,204,255,.8) 0 .8px, transparent 1.8px); background-size: 181px 167px, 239px 211px, 113px 127px, 307px 263px; background-position: 7px 13px, 41px 29px, 19px 61px, 83px 17px; animation: stars-twinkle 4.5s ease-in-out infinite alternate; }
+.loading-scene.is-exiting { pointer-events: none; animation: loading-scene-exit 3s ease-in-out forwards; }
+.loading-scene::before { content: ''; position: absolute; inset: 0; opacity: .85; background-image: radial-gradient(circle at 17% 24%, rgba(255,255,255,.95) 0 1px, transparent 1.8px), radial-gradient(circle at 72% 18%, rgba(190,224,255,.9) 0 1.4px, transparent 2.2px), radial-gradient(circle at 42% 77%, rgba(255,255,255,.72) 0 .7px, transparent 1.6px), radial-gradient(circle at 88% 68%, rgba(155,204,255,.8) 0 .8px, transparent 1.8px); background-size: 181px 167px, 239px 211px, 113px 127px, 307px 263px; background-position: 7px 13px, 41px 29px, 19px 61px, 83px 17px; filter: drop-shadow(0 0 2px rgba(180,220,255,.5)); animation: stars-twinkle 2.8s ease-in-out infinite alternate; }
 .shooting-star { position: absolute; z-index: 1; width: 110px; height: 2px; border-radius: 999px; background: linear-gradient(90deg, transparent, rgba(255,255,255,.95)); transform: rotate(35deg); transform-origin: left center; opacity: 0; animation: shooting-star 4.5s linear infinite; }
 .shooting-star--one { top: 8%; left: 8%; }
-@keyframes stars-twinkle { from { opacity: .45; } to { opacity: .95; } }
+@keyframes stars-twinkle { 0%, 100% { opacity: .58; } 45% { opacity: .9; } 68% { opacity: .7; } }
+@keyframes loading-scene-exit { from { opacity: 1; } to { opacity: 0; } }
 @keyframes shooting-star { 0%, 55% { opacity: 0; transform: translate(0,0) rotate(35deg); } 62% { opacity: 1; } 78%, 100% { opacity: 0; transform: translate(65vw, 65vh) rotate(35deg); } }
 @media (prefers-reduced-motion: reduce) { .loading-scene::before, .shooting-star { animation: none; } }
 .loading-scene__globe { position: absolute; z-index: 71; width: min(72vw, 420px); height: min(72vw, 420px); filter: drop-shadow(0 0 22px rgba(72,227,255,.42)); }
