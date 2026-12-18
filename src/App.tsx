@@ -249,7 +249,7 @@ function App() {
                 const canvas = avatar?.element.firstElementChild
                 canvas?.classList.add('boy-fall')
                 avatar?.setPaused(false)
-              }, 3200)
+              }, 3000)
             }
           })
 
