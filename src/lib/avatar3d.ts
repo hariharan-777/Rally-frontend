@@ -48,7 +48,14 @@ export function createAvatar3D(): Avatar3D {
   }
 
   // alpha: true → transparent background, so only the character covers the map.
-  const renderer = new THREE.WebGLRenderer({ canvas, alpha: true, antialias: true })
+  // Ask the browser for the discrete/high-performance GPU when available. Browsers still
+  // choose the device and may fall back to software rendering if hardware acceleration is off.
+  const renderer = new THREE.WebGLRenderer({
+    canvas,
+    alpha: true,
+    antialias: true,
+    powerPreference: 'high-performance',
+  })
   renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2)) // sharp on retina, capped for speed
   renderer.setSize(CANVAS_SIZE, CANVAS_SIZE, false) // false = don't touch the CSS size we set above
 
