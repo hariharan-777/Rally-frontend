@@ -27,6 +27,7 @@ const SPIN_SECONDS_PER_TURN = 4
 export type Avatar3D = {
   element: HTMLElement
   setScale: (scale: number) => void // 1 = full size; e.g. 0.5 = half size, shrinking towards the feet
+  setPaused: (paused: boolean) => void
   dispose: () => void // stop animating and free GPU memory
 }
 
@@ -82,6 +83,7 @@ export function createAvatar3D(): Avatar3D {
   // --- 3. Load the model and start its Jump animation ----------------------------------
   let mixer: THREE.AnimationMixer | undefined
   let disposed = false
+  let paused = false
 
   new GLTFLoader().load(
     MODEL_URL,
@@ -119,9 +121,11 @@ export function createAvatar3D(): Avatar3D {
     const deltaSeconds = (now - lastTime) / 1000 // time since the previous frame
     lastTime = now
 
-    mixer?.update(deltaSeconds) // advance the animation
-    pivot.rotation.y += ((Math.PI * 2) / SPIN_SECONDS_PER_TURN) * deltaSeconds // spin
-    renderer.render(scene, camera)
+    if (!paused) {
+      mixer?.update(deltaSeconds) // advance the animation
+      pivot.rotation.y += ((Math.PI * 2) / SPIN_SECONDS_PER_TURN) * deltaSeconds // spin
+      renderer.render(scene, camera)
+    }
 
     frameId = requestAnimationFrame(tick) // ask for the next frame
   }
@@ -147,7 +151,7 @@ export function createAvatar3D(): Avatar3D {
     renderer.dispose()
   }
 
-  return { element: wrapper, setScale, dispose }
+  return { element: wrapper, setScale, setPaused: (value: boolean) => { paused = value }, dispose }
 }
 
 // Repaints each part of the character using PALETTE. Parts not in the palette keep their colour.

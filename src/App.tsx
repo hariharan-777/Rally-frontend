@@ -129,6 +129,7 @@ function App() {
           // (Not on the fallback location — that isn't where they are.)
           if (isUserLocation) {
             avatar = createAvatar3D()
+            avatar.setPaused(true)
             olaMaps
               .addMarker({ element: avatar.element, anchor: 'bottom' }) // feet on the spot, not the middle
               .setLngLat(center)
@@ -246,6 +247,10 @@ function App() {
           })
 
           // Load venues while the map is getting ready, but only drop the pins once the map is shown.
+          mapShown.then(() => {
+            if (!cancelled) avatar?.setPaused(false)
+          })
+
           Promise.all([fetchNearbyVenues(center), mapShown])
             .then(([venues]) => {
               if (cancelled) return // map was removed while venues were loading
