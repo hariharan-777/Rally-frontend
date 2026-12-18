@@ -6,6 +6,8 @@ import { fetchNearbyVenues, type Venue } from './api/venues'
 import { fetchRoute } from './api/directions'
 import { MAP_STYLE, ROUTE_CASING_COLOR } from './lib/theme'
 import { createAvatar3D, type Avatar3D } from './lib/avatar3d'
+import { LoadingScene } from './components/LoadingScene'
+import { CloudCover } from './components/CloudCover'
 
 // Used when we can't get the user's location. [longitude, latitude] — Koramangala, Bengaluru.
 const DEFAULT_CENTER: [number, number] = [77.6245, 12.9352]
@@ -43,6 +45,17 @@ function App() {
 
   // False until the base map's place icons are hidden, so the user never sees them flash.
   const [mapReady, setMapReady] = useState(false)
+  const [showBottomNav, setShowBottomNav] = useState(false)
+  const [expandBottomNav, setExpandBottomNav] = useState(false)
+
+  useEffect(() => {
+    if (!mapReady) return
+    const revealTimer = setTimeout(() => {
+      setShowBottomNav(true)
+      setTimeout(() => setExpandBottomNav(true), 700)
+    }, 3000)
+    return () => clearTimeout(revealTimer)
+  }, [mapReady])
 
   // The venue shown in the side panel, and whether the panel is open. Kept separate so that on
   // close the venue stays filled in while the panel slides away, instead of going blank first.
@@ -243,7 +256,8 @@ function App() {
               nearestFirst.forEach((venue, index) => {
                 // The CSS fall animation (index.css) starts after this delay: wait for the 300ms
                 // map fade-in, then one ball every 60ms.
-                const ball = flamingTennisBall(`${300 + index * 60}ms`)
+                // Wait for the full cloud reveal to finish before the venue balls enter.
+                const ball = flamingTennisBall(`${3200 + index * 60}ms`)
 
                 // Tapping a ball opens the details panel on the right and shows the route there
                 // (only from the user's real location — a route from the fallback spot is meaningless).
@@ -306,6 +320,8 @@ function App() {
             transition: 'opacity 300ms ease',
           }}
         />
+        <LoadingScene visible={!mapReady} />
+        <CloudCover open={mapReady} />
 
         {/* Other tabs cover the map with a placeholder until we build them. */}
         {tab !== 'venues' && (
@@ -326,7 +342,7 @@ function App() {
         )}
       </main>
 
-      <BottomNav active={tab} onChange={setTab} compact={mapMoving} />
+      {showBottomNav && <BottomNav active={tab} onChange={setTab} compact={mapMoving || !expandBottomNav} />}
 
       {/* Last, so it sits on top of the map and the nav bar. */}
       <VenuePanel venue={selectedVenue} open={panelOpen} onClose={closePanel} onBook={startBooking} routeInfo={routeInfo} />
