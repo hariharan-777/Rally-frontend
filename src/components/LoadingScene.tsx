@@ -75,5 +75,17 @@ export function LoadingScene({ visible, exiting = false }: LoadingSceneProps) {
     }
   }, [visible])
 
-  return visible ? <div className={`loading-scene${exiting ? ' is-exiting' : ''}`} ref={hostRef} aria-label="Loading Rally" /> : null
+  return visible ? (
+    <div className={`loading-scene${exiting ? ' is-exiting' : ''}`} ref={hostRef} aria-label="Loading Rally">
+      <span className="shooting-star shooting-star--one" />
+      <span
+        className="shooting-star shooting-star--two"
+        style={{
+          top: `${18 + Math.random() * 35}%`,
+          left: `${15 + Math.random() * 55}%`,
+          animationDelay: `${1.5 + Math.random() * 2.5}s`,
+        }}
+      />
+    </div>
+  ) : null
 }

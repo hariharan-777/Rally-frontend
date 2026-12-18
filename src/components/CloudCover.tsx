@@ -10,9 +10,9 @@ function makeSprite() {
   for (let i = 0; i < 16; i++) {
     const x = 128 + rnd(-52, 52), y = 128 + rnd(-42, 28), radius = rnd(36, 74)
     const gradient = context.createRadialGradient(x, y, 0, x, y, radius)
-    gradient.addColorStop(0, 'rgba(255,255,255,.96)')
-    gradient.addColorStop(.62, 'rgba(219,244,255,.9)')
-    gradient.addColorStop(1, 'rgba(154,216,242,0)')
+    gradient.addColorStop(0, 'rgba(112,139,174,.9)')
+    gradient.addColorStop(.62, 'rgba(58,82,119,.78)')
+    gradient.addColorStop(1, 'rgba(18,31,58,0)')
     context.fillStyle = gradient
     context.fillRect(0, 0, 256, 256)
   }
@@ -40,7 +40,7 @@ export function CloudCover({ open }: { open: boolean }) {
         for (let row = 0; row < rows; row++) for (let column = 0; column < columns; column++) {
           const x = (column + rnd(.1, .9)) / columns * width * 1.2 - width * .1
           const y = (row + rnd(.1, .9)) / rows * height * 1.2 - height * .1
-          puffs.push({ x, y, size: big * (.22 + layer * .04) * rnd(.8, 1.3), sprite: sprites[(Math.random() * sprites.length) | 0], rotation: rnd(-.25, .25), seed: rnd(0, 6.28), direction: x >= width / 2 ? 1 : -1, speed: rnd(.7, 1.3), delay: rnd(0, .18), alpha: .3 - layer * .04 })
+          puffs.push({ x, y, size: big * (.22 + layer * .04) * rnd(.8, 1.3), sprite: sprites[(Math.random() * sprites.length) | 0], rotation: rnd(-.25, .25), seed: rnd(0, 6.28), direction: x >= width / 2 ? 1 : -1, speed: rnd(.7, 1.3), delay: rnd(0, .18), alpha: .58 - layer * .06 })
         }
       }
     }
