@@ -2,9 +2,9 @@ import { useEffect, useRef } from 'react'
 import * as THREE from 'three'
 import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js'
 
-type LoadingSceneProps = { visible: boolean }
+type LoadingSceneProps = { visible: boolean; exiting?: boolean }
 
-export function LoadingScene({ visible }: LoadingSceneProps) {
+export function LoadingScene({ visible, exiting = false }: LoadingSceneProps) {
   const hostRef = useRef<HTMLDivElement>(null)
 
   useEffect(() => {
@@ -50,13 +50,16 @@ export function LoadingScene({ visible }: LoadingSceneProps) {
       model.position.sub(center)
       pivot.add(model)
     })
-    const tick = () => {
+    let lastTime = performance.now()
+    const tick = (now: number) => {
       if (disposed) return
-      pivot.rotation.y += 0.008
+      const delta = Math.min((now - lastTime) / 1000, 0.05)
+      lastTime = now
+      pivot.rotation.y += delta * 0.55
       renderer.render(scene, camera)
       frame = requestAnimationFrame(tick)
     }
-    tick()
+    tick(performance.now())
     return () => {
       disposed = true
       cancelAnimationFrame(frame)
@@ -72,5 +75,5 @@ export function LoadingScene({ visible }: LoadingSceneProps) {
     }
   }, [visible])
 
-  return visible ? <div className="loading-scene" ref={hostRef} aria-label="Loading Rally" /> : null
+  return visible ? <div className={`loading-scene${exiting ? ' is-exiting' : ''}`} ref={hostRef} aria-label="Loading Rally" /> : null
 }

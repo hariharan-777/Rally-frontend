@@ -320,7 +320,7 @@ function App() {
             transition: 'opacity 300ms ease',
           }}
         />
-        <LoadingScene visible={!mapReady} />
+        <LoadingScene visible={!showBottomNav} exiting={mapReady} />
         <CloudCover open={mapReady} />
 
         {/* Other tabs cover the map with a placeholder until we build them. */}
