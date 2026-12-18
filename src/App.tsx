@@ -279,7 +279,7 @@ function App() {
                   .setLngLat(venue.position)
                   .addTo(map)
               })
-              const navDelay = 3200 + nearestFirst.length * 60 + 900
+              const navDelay = 4150
               setTimeout(() => {
                 setShowBottomNav(true)
                 setTimeout(() => setExpandBottomNav(true), 700)
