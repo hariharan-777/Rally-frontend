@@ -115,9 +115,8 @@ function App() {
               for (const layerId of BASE_MAP_PLACE_LAYERS) {
                 if (map.getLayer(layerId)) map.setLayoutProperty(layerId, 'visibility', 'none')
               }
-              // Reveal as soon as the style is loaded. Waiting for `idle` can hang on mobile
-              // when a third-party style contains an invalid optional layer.
-              requestAnimationFrame(() => {
+              // 'idle' = the map has finished redrawing without those layers. Only now reveal it.
+              map.once('idle', () => {
                 setMapReady(true)
                 resolve()
               })
@@ -321,7 +320,7 @@ function App() {
             transition: 'opacity 300ms ease',
           }}
         />
-        <LoadingScene visible={!showBottomNav} />
+        <LoadingScene visible={!mapReady} />
         <CloudCover open={mapReady} />
 
         {/* Other tabs cover the map with a placeholder until we build them. */}
